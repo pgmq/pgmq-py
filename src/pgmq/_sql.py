@@ -57,9 +57,8 @@ SEND_BATCH_WITH_HEADERS_DELAY_TZ = "SELECT * FROM pgmq.send_batch(queue_name=>%s
 # These are function calls, not table queries.
 
 SEND_TOPIC = "SELECT pgmq.send_topic(routing_key=>%s::text, msg=>%s::jsonb);"
-SEND_TOPIC_WITH_HEADERS = (
-    "SELECT pgmq.send_topic(routing_key=>%s::text, msg=>%s::jsonb, headers=>%s::jsonb);"
-)
+# pgmq has no (routing_key, msg, headers) overload, so pass the default delay.
+SEND_TOPIC_WITH_HEADERS = "SELECT pgmq.send_topic(routing_key=>%s::text, msg=>%s::jsonb, headers=>%s::jsonb, delay=>0);"
 SEND_TOPIC_WITH_DELAY_INT = (
     "SELECT pgmq.send_topic(routing_key=>%s::text, msg=>%s::jsonb, delay=>%s::integer);"
 )

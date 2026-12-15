@@ -38,6 +38,30 @@ class TestTopicRouting(PGMQTestCase):
             except:  # noqa: E722
                 pass
 
+    def test_send_topic_with_headers_and_no_delay(self):
+        q1 = self.get_queue_name("hdr")
+        key = f"headers.{q1}"
+        try:
+            try:
+                self.queue.create_queue(q1)
+                self.queue.bind_topic(key, q1)
+            except UndefinedFunction as e:
+                self.skipTest(f"Topic routing not supported by this DB version: {e}")
+
+            # No skip around send_topic: UndefinedFunction here is the bug (#75).
+            count = self.queue.send_topic(key, {"id": 1}, headers={"h": "v"})
+            self.assertEqual(count, 1)
+
+            msg = self.queue.read(q1)
+            self.assertIsNotNone(msg)
+            self.assertEqual(msg.message, {"id": 1})
+            self.assertEqual(msg.headers, {"h": "v"})
+        finally:
+            try:
+                self.queue.drop_queue(q1)
+            except:  # noqa: E722
+                pass
+
     def test_send_batch_topic(self):
         q1 = self.get_queue_name("br1")
         try:
