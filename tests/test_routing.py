@@ -48,7 +48,6 @@ class TestTopicRouting(PGMQTestCase):
             except UndefinedFunction as e:
                 self.skipTest(f"Topic routing not supported by this DB version: {e}")
 
-            # No skip around send_topic: UndefinedFunction here is the bug (#75).
             count = self.queue.send_topic(key, {"id": 1}, headers={"h": "v"})
             self.assertEqual(count, 1)
 
