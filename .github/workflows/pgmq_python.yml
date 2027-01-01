@@ -39,8 +39,8 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-      - name: Install Python 3.13
-        run: uv python install 3.13
+      - name: Install Python 3.15
+        run: uv python install 3.15
       - name: Install project
         run: uv sync --all-groups
       - name: Lints / Type Checking
@@ -86,8 +86,8 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-      - name: Install Python 3.13
-        run: uv python install 3.13
+      - name: Install Python 3.15
+        run: uv python install 3.15
       - name: Install project
         run: uv sync --all-groups --all-extras
       - name: Fetch pinned PGMQ SQL
